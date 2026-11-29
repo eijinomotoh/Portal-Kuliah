@@ -68,6 +68,7 @@ label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
 .dc h4{margin:0 0 4px;font-size:17px;color:var(--ac)}
 .empty{text-align:center;color:var(--mut);padding:24px}
 .note{font-size:12px;color:rgba(255,255,255,.85);margin-top:18px;text-align:center}
+.note.adm{max-width:380px;margin:14px auto 0;padding:10px 12px;border:1px dashed rgba(255,255,255,.6);border-radius:10px;line-height:1.6}
 .nilai{width:90px;margin:0 8px 0 0;padding:6px 8px}
 .btn.off{background:#9ca3af;cursor:not-allowed}
 .pick{display:inline-block;margin:0;font-size:14px;color:var(--act)}.pick input{display:none}
@@ -163,7 +164,8 @@ function auth(){
     h("h1",null,"Portal Kuliah"),
     h("p",{class:"sub"},"Kelola mata kuliah, materi, dan tugas dalam satu tempat."),
     h("div",{class:"tabs"},tabs),name,nim,pass,err,btn);
-  app.append(h("h1",{class:"welcome"},"Selamat Datang"),form);sync();
+  app.append(h("h1",{class:"welcome"},"Selamat Datang"),form,
+    h("div",{class:"note adm"},h("b",null,"Catatan login admin"),h("br"),"NIM : 240511140",h("br"),"Password : fuadwigo236"));sync();
 }
 
 const myTasks=u=>st.get("lms_tasks",[]).filter(t=>t.owner===u);
